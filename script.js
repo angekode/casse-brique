@@ -19,10 +19,22 @@ const paddleStepX = 7;
 let isLeftArrowKeyDown = false;
 let isRightArrowKeyDown = false;
 
+const bricksLayout = {
+    rowCount: 3,
+    columnCount: 5,
+    brickWidth: 75,
+    brickHeight: 20,
+    padding: 10,
+    offsetTop: 30,
+    offsetLeft: 30,
+    bricks: [],
+};
+
 
 // Main
 // ----------------------------------------------------------------------------------------------
 
+buildBricks();
 const interval = setInterval(draw, 10);
 window.addEventListener("keydown",handleKeyDown);
 window.addEventListener("keyup",handleKeyUp);
@@ -91,9 +103,10 @@ function draw() {
         paddleLeftPositionX += paddleStepX;
     }
 
-    // Dessin de la balle et de la raquette
+    // Dessin de la balle, de la raquette et des briques
     drawBall();
     drawPaddle();
+    drawBricks();
 }
 
 
@@ -115,5 +128,31 @@ function handleKeyUp(event) {
         isRightArrowKeyDown = false;
     } else if (event.key === "ArrowLeft") {
         isLeftArrowKeyDown = false;
+    }
+}
+
+
+function buildBricks() {
+    for (let columnIndex = 0; columnIndex < bricksLayout.columnCount; columnIndex++) {
+        bricksLayout.bricks[columnIndex] = [];
+        for (let rowIndex = 0; rowIndex < bricksLayout.rowCount; rowIndex++) {
+            bricksLayout.bricks[columnIndex][rowIndex] = {
+                x: columnIndex * (bricksLayout.brickWidth + bricksLayout.offsetLeft), 
+                y: rowIndex * (bricksLayout.brickHeight + bricksLayout.offsetTop)
+            };
+        }
+    }
+}
+
+
+function drawBricks() {
+    for (const column of bricksLayout.bricks) {
+        for (const brick of column) {
+            ctx.beginPath();
+            ctx.rect(brick.x, brick.y, bricksLayout.brickWidth, bricksLayout.brickHeight);
+            ctx.fillStyle = "green";
+            ctx.fill();
+            ctx.closePath();
+        }
     }
 }
