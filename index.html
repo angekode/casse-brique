@@ -3,10 +3,19 @@
   <head>
     <title>Jeu de casse brique</title>
     <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&display=swap" rel="stylesheet">
   </head>
   <body>
-    <!-- Il faut indiquer la taille du canvas dans le html, si elle est définié dans le css le canvas sera étiré et zoomé, le nombre de pixels restera inchangé -->
-    <canvas width="480px" height="320px"></canvas>
+
+    <div class="app__container">
+      <h1>Casse Brique</h1>
+
+      <!-- Il faut indiquer la taille du canvas dans le html, si elle est définié dans le css le canvas sera étiré et zoomé, le nombre de pixels restera inchangé -->
+      <canvas width="480px" height="320px"></canvas>
+
+      <div id="score__container">Score: <span id="score__value"></span></div>
+    </div>
+
     <script src="script.js"></script>
   </body>
 </html>

@@ -1,9 +1,53 @@
+:root {
+    --first-color: #584056;
+    --second-color: #FFBF4B;
+    --third-color: #FAEAE0;
+    --fourth-color: #FFFFFF;
+}
 
 body {
+    position: relative;
     width: 100%;
     text-align: center; /* Etrangement canvas est de type inline, on peut le centrer ici */
+    background-color: var(--fourth-color);
+}
+
+.app__container {
+    width: 500px;
+    padding: 1rem;
+    margin: 0 auto;
+    border-radius: 1rem;
+    background-color: var(--third-color);
+    border: 3px var(--fourth-color) solid;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.155);
 }
 
 canvas {
-    background-color: aliceblue;
+    margin: 1rem 0;
+}
+
+h1, #score__container {
+    font-family: "BBH Sans Bartle", 'Arial Black', sans-serif;
+}
+
+h1 {
+    margin: 0;
+    padding: 1rem;
+    border-radius: 1rem;
+    background-color: var(--first-color);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.155);
+
+    color: white;
+    -webkit-text-stroke: 1px black;
+}
+
+#score__container {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--second-color);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.155);
+
+    font-size: xx-large;
+    font-weight: bold;
+    color: var(--first-color);
 }

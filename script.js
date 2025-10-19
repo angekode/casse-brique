@@ -32,6 +32,8 @@ const bricksLayout = {
 
 let score = 0;
 
+const scoreElement = document.getElementById("score__value");
+
 
 // Main
 // ----------------------------------------------------------------------------------------------
@@ -62,10 +64,19 @@ function drawPaddle() {
     ctx.closePath();
 }
 
+function drawBackground() {
+    ctx.beginPath();
+    ctx.rect(0, 0, canvasElement.width, canvasElement.height);
+    ctx.fillStyle = "white";
+    ctx.fill();
+    ctx.closePath();
+}
+
 
 function draw() {
     // Effacement de l'image précédente
     ctx.clearRect(0, 0, canvasElement.width, canvasElement.height);
+    drawBackground();
     
     // Collision de la balle aux bords gauche et droite
     if ((ballPositionX-ballRadius) + ballStepX < 0 || (ballPositionX+ballRadius) + ballStepX > canvasElement.width) {
@@ -90,6 +101,7 @@ function draw() {
     } else if (isInCollisionWithBrick()) {
         ballStepY = - ballStepY;
         score++;
+        scoreElement.textContent = parseInt(score);
         if (score === bricksLayout.columnCount * bricksLayout.rowCount) {
             alert("Victoire");
             document.location.reload();
