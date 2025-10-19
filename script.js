@@ -30,6 +30,8 @@ const bricksLayout = {
     bricks: [],
 };
 
+let score = 0;
+
 
 // Main
 // ----------------------------------------------------------------------------------------------
@@ -87,6 +89,12 @@ function draw() {
         }
     } else if (isInCollisionWithBrick()) {
         ballStepY = - ballStepY;
+        score++;
+        if (score === bricksLayout.columnCount * bricksLayout.rowCount) {
+            alert("Victoire");
+            document.location.reload();
+            clearInterval(interval); // Pour chrome
+        }
     }
 
     // Mouvement de la balle
@@ -117,7 +125,6 @@ function draw() {
 
 function handleKeyDown(event) {
     if (event.key === "ArrowRight") {
-        console.log("keydown")
         isRightArrowKeyDown = true;
     } else if (event.key === "ArrowLeft") {
         isLeftArrowKeyDown = true;
