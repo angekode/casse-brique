@@ -6,7 +6,6 @@
 }
 
 body {
-    position: relative;
     width: 100%;
     text-align: center; /* Etrangement canvas est de type inline, on peut le centrer ici */
     background-color: var(--fourth-color);
@@ -24,6 +23,27 @@ body {
 
 canvas {
     margin: 1rem 0;
+}
+
+#canvas__container {
+    position: relative;
+}
+
+#canvas__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#canvas__overlay p#message {
+    font-size: xx-large;
+    font-weight: bold;
+    font-family: sans-serif;
 }
 
 h1, #score__container {

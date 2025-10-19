@@ -10,8 +10,13 @@
     <div class="app__container">
       <h1>Casse Brique</h1>
 
-      <!-- Il faut indiquer la taille du canvas dans le html, si elle est définié dans le css le canvas sera étiré et zoomé, le nombre de pixels restera inchangé -->
-      <canvas width="480px" height="320px"></canvas>
+        <!-- Il faut indiquer la taille du canvas dans le html, si elle est définié dans le css le canvas sera étiré et zoomé, le nombre de pixels restera inchangé -->
+        <div id="canvas__container">
+          <canvas width="480px" height="320px"></canvas>
+          <div id="canvas__overlay">
+            <p id="message">Victoire</p>
+          </div>
+        </div>
 
       <div id="score__container">Score: <span id="score__value"></span></div>
     </div>

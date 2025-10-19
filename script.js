@@ -3,17 +3,18 @@
 
 const canvasElement = document.getElementsByTagName("canvas")[0];
 const ctx = canvasElement.getContext("2d");
+const messageOverlayElement = document.getElementById("message");
 
 const ballRadius = 10;
-let ballPositionX = canvasElement.width / 2;
-let ballPositionY = canvasElement.height - ballRadius;
+let ballPositionX = 0;
+let ballPositionY = 0;
 
-let ballStepX = 2;
-let ballStepY = -2;
+let ballStepX = 0;
+let ballStepY = 0;
 
 const paddleWidth = 100;
 const paddleHeight = 20;
-let paddleLeftPositionX = canvasElement.width/2 - paddleWidth/2;
+let paddleLeftPositionX = 0;
 const paddleStepX = 7;
 
 let isLeftArrowKeyDown = false;
@@ -38,8 +39,8 @@ const scoreElement = document.getElementById("score__value");
 // Main
 // ----------------------------------------------------------------------------------------------
 
-buildBricks();
-const interval = setInterval(draw, 10);
+messageOverlayElement.textContent = "Clique pour démarrer";
+messageOverlayElement.addEventListener("click", handleOverlayClicked);
 window.addEventListener("keydown",handleKeyDown);
 window.addEventListener("keyup",handleKeyUp);
 
@@ -94,8 +95,7 @@ function draw() {
             ballStepY = - ballStepY;
         // En dehors de la raquête c'est perdu
         } else {
-            alert("Game Over !");
-            document.location.reload();
+            messageOverlayElement.textContent = "Game Over !";
             clearInterval(interval); // Pour chrome
         }
     } else if (isInCollisionWithBrick()) {
@@ -103,8 +103,7 @@ function draw() {
         score++;
         scoreElement.textContent = parseInt(score);
         if (score === bricksLayout.columnCount * bricksLayout.rowCount) {
-            alert("Victoire");
-            document.location.reload();
+            messageOverlayElement.textContent = "Victoire !";
             clearInterval(interval); // Pour chrome
         }
     }
@@ -198,4 +197,32 @@ function isInCollisionWithBrick() {
         }
     }
     return false;
+}
+
+
+function handleOverlayClicked() {
+    messageOverlayElement.textContent = "";
+    initGame();
+    startGame();
+}
+
+
+function startGame() {
+    interval = setInterval(draw, 10);
+}
+
+
+function initGame() {
+    buildBricks();
+    ballPositionX = canvasElement.width/2;
+    ballPositionY = canvasElement.height - ballRadius;
+    paddleLeftPositionX = canvasElement.width/2 - paddleWidth/2;
+    ballStepX = 2;
+    ballStepY = -2;
+    isLeftArrowKeyDown = false;
+    isRightArrowKeyDown = false;
+    score = 0;
+
+    scoreElement.textContent = "0";
+    messageOverlayElement.textContent = "";
 }
