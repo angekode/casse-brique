@@ -23,7 +23,7 @@ let isRightArrowKeyDown = false;
 // Main
 // ----------------------------------------------------------------------------------------------
 
-setInterval(draw, 10);
+const interval = setInterval(draw, 10);
 window.addEventListener("keydown",handleKeyDown);
 window.addEventListener("keyup",handleKeyUp);
 
@@ -53,12 +53,26 @@ function draw() {
     // Effacement de l'image précédente
     ctx.clearRect(0, 0, canvasElement.width, canvasElement.height);
     
-    // Collision de la balle aux bords
+    // Collision de la balle aux bords gauche et droite
     if ((ballPositionX-ballRadius) + ballStepX < 0 || (ballPositionX+ballRadius) + ballStepX > canvasElement.width) {
         ballStepX = - ballStepX;
     }
-    if ((ballPositionY-ballRadius) + ballStepY < 0 || (ballPositionY+ballRadius) + ballStepY > canvasElement.height) {
+
+    // Collision de la balle au bord supérieur
+    if ((ballPositionY-ballRadius) + ballStepY < 0) {
         ballStepY = - ballStepY;
+
+    // Collision de la balle au bord inférieur
+    } else if ((ballPositionY+ballRadius) + ballStepY > canvasElement.height) {
+        // Collision avec la raquette
+        if (ballPositionX > paddleLeftPositionX && ballPositionX < paddleLeftPositionX + paddleWidth) {
+            ballStepY = - ballStepY;
+        // En dehors de la raquête c'est perdu
+        } else {
+            alert("Game Over !");
+            document.location.reload();
+            clearInterval(interval); // Pour chrome
+        }
     }
 
     // Mouvement de la balle
