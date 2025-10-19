@@ -1,0 +1,9 @@
+
+body {
+    width: 100%;
+    text-align: center; /* Etrangement canvas est de type inline, on peut le centrer ici */
+}
+
+canvas {
+    background-color: aliceblue;
+}
