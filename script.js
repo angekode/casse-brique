@@ -1,3 +1,6 @@
+// Variables
+// ----------------------------------------------------------------------------------------------
+
 const canvasElement = document.getElementsByTagName("canvas")[0];
 const ctx = canvasElement.getContext("2d");
 
@@ -8,7 +11,25 @@ let ballPositionY = canvasElement.height - ballRadius;
 let ballStepX = 2;
 let ballStepY = -2;
 
+const paddleWidth = 100;
+const paddleHeight = 20;
+let paddleLeftPositionX = canvasElement.width/2 - paddleWidth/2;
+const paddleStepX = 7;
+
+let isLeftArrowKeyDown = false;
+let isRightArrowKeyDown = false;
+
+
+// Main
+// ----------------------------------------------------------------------------------------------
+
 setInterval(draw, 10);
+window.addEventListener("keydown",handleKeyDown);
+window.addEventListener("keyup",handleKeyUp);
+
+
+// Fonctions
+// ----------------------------------------------------------------------------------------------
 
 function drawBall() {
     ctx.beginPath();
@@ -17,6 +38,16 @@ function drawBall() {
     ctx.fill();
     ctx.closePath();
 }
+
+
+function drawPaddle() {
+    ctx.beginPath();
+    ctx.rect(paddleLeftPositionX, canvasElement.height - paddleHeight, paddleWidth, paddleHeight);
+    ctx.fillStyle = "blue";
+    ctx.fill();
+    ctx.closePath();
+}
+
 
 function draw() {
     // Effacement de l'image précédente
@@ -34,6 +65,41 @@ function draw() {
     ballPositionX += ballStepX;
     ballPositionY += ballStepY;
 
-    // Dessin de la balle
+    // Mouvement de la raquette
+    if (isLeftArrowKeyDown && 
+        paddleLeftPositionX - paddleStepX > 0) // Absence de collision avec le mur gauche
+    {
+        paddleLeftPositionX -= paddleStepX;
+
+    } else if (isRightArrowKeyDown &&
+        paddleLeftPositionX+paddleWidth < canvasElement.width) // Absence de collision avec le mur droite
+    {
+        paddleLeftPositionX += paddleStepX;
+    }
+
+    // Dessin de la balle et de la raquette
     drawBall();
+    drawPaddle();
+}
+
+
+// Gestionnaires d'évènements
+// ----------------------------------------------------------------------------------------------
+
+function handleKeyDown(event) {
+    if (event.key === "ArrowRight") {
+        console.log("keydown")
+        isRightArrowKeyDown = true;
+    } else if (event.key === "ArrowLeft") {
+        isLeftArrowKeyDown = true;
+    }
+}
+
+
+function handleKeyUp(event) {
+    if (event.key === "ArrowRight") {
+        isRightArrowKeyDown = false;
+    } else if (event.key === "ArrowLeft") {
+        isLeftArrowKeyDown = false;
+    }
 }
