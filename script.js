@@ -140,7 +140,8 @@ function buildBricks() {
         for (let rowIndex = 0; rowIndex < bricksLayout.rowCount; rowIndex++) {
             bricksLayout.bricks[columnIndex][rowIndex] = {
                 x: columnIndex * (bricksLayout.brickWidth + bricksLayout.offsetLeft), 
-                y: rowIndex * (bricksLayout.brickHeight + bricksLayout.offsetTop)
+                y: rowIndex * (bricksLayout.brickHeight + bricksLayout.offsetTop),
+                display: true,
             };
         }
     }
@@ -150,11 +151,13 @@ function buildBricks() {
 function drawBricks() {
     for (const column of bricksLayout.bricks) {
         for (const brick of column) {
-            ctx.beginPath();
-            ctx.rect(brick.x, brick.y, bricksLayout.brickWidth, bricksLayout.brickHeight);
-            ctx.fillStyle = "green";
-            ctx.fill();
-            ctx.closePath();
+            if (brick.display) {
+                ctx.beginPath();
+                ctx.rect(brick.x, brick.y, bricksLayout.brickWidth, bricksLayout.brickHeight);
+                ctx.fillStyle = "green";
+                ctx.fill();
+                ctx.closePath();
+            }
         }
     }
 }
@@ -164,11 +167,13 @@ function isInCollisionWithBrick() {
     for (let columnIndex = 0; columnIndex < bricksLayout.columnCount; columnIndex++) {
         for (let rowIndex = 0; rowIndex < bricksLayout.rowCount; rowIndex++) {
             const brick = bricksLayout.bricks[columnIndex][rowIndex];
-            if (ballPositionX > brick.x && 
+            if (brick.display &&
+                ballPositionX > brick.x && 
                 ballPositionX < brick.x + bricksLayout.brickWidth &&
                 ballPositionY > brick.y &&
                 ballPositionY < brick.y + bricksLayout.brickHeight
             ) {
+                brick.display = false;
                 return true;
             }
         }
