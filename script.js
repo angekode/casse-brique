@@ -85,6 +85,8 @@ function draw() {
             document.location.reload();
             clearInterval(interval); // Pour chrome
         }
+    } else if (isInCollisionWithBrick()) {
+        ballStepY = - ballStepY;
     }
 
     // Mouvement de la balle
@@ -155,4 +157,21 @@ function drawBricks() {
             ctx.closePath();
         }
     }
+}
+
+
+function isInCollisionWithBrick() {
+    for (let columnIndex = 0; columnIndex < bricksLayout.columnCount; columnIndex++) {
+        for (let rowIndex = 0; rowIndex < bricksLayout.rowCount; rowIndex++) {
+            const brick = bricksLayout.bricks[columnIndex][rowIndex];
+            if (ballPositionX > brick.x && 
+                ballPositionX < brick.x + bricksLayout.brickWidth &&
+                ballPositionY > brick.y &&
+                ballPositionY < brick.y + bricksLayout.brickHeight
+            ) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
