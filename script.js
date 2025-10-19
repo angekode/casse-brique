@@ -1,3 +1,5 @@
+import * as sound from './sound.js';
+
 // Variables
 // ----------------------------------------------------------------------------------------------
 
@@ -32,6 +34,7 @@ const bricksLayout = {
 };
 
 let score = 0;
+let interval = null;
 
 const scoreElement = document.getElementById("score__value");
 
@@ -93,8 +96,10 @@ function draw() {
         // Collision avec la raquette
         if (ballPositionX > paddleLeftPositionX && ballPositionX < paddleLeftPositionX + paddleWidth) {
             ballStepY = - ballStepY;
+            sound.play(523, 150, 0.01);
         // En dehors de la raquête c'est perdu
         } else {
+            sound.playSequence([440, 392, 350, 330], 200, 0.01);
             messageOverlayElement.textContent = "Game Over !";
             clearInterval(interval); // Pour chrome
         }
@@ -102,7 +107,10 @@ function draw() {
         ballStepY = - ballStepY;
         score++;
         scoreElement.textContent = parseInt(score);
+        sound.play(220, 250, 0.01);
+
         if (score === bricksLayout.columnCount * bricksLayout.rowCount) {
+            sound.playSequence([330, 350, 392, 440], 200, 0.01);
             messageOverlayElement.textContent = "Victoire !";
             clearInterval(interval); // Pour chrome
         }
